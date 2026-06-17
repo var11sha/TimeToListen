@@ -20,7 +20,7 @@ function Header({user}) {
               alt="React Bootstrap logo"
             />
           </Navbar.Brand>
-          <Navbar.Brand href="#home">ARTIST CORNER</Navbar.Brand>
+          <Navbar.Brand href="#home">TIME TO LISTEN</Navbar.Brand>
           <Nav className="me-auto">
             <NavDropdown title="Explore" id="basic-nav-dropdown">
               <NavDropdown.Item href="#action/3.1">Artwork</NavDropdown.Item>

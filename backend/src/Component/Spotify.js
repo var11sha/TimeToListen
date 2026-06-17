@@ -1,9 +1,33 @@
 // components/spotify.js
-import { searchPlaylists, getSinglePlaylistData } from "./spotify/Playlist.js";
-import { searchTracks } from "./spotify/Tracks.js";
-import { searchAlbums } from "./spotify/Albums.js";
-import { searchArtists } from "./spotify/Artists.js";
-import { searchPodcasts } from "./spotify/Podcasts.js";
+import * as spotifyPlaylist from "./spotify/Playlist.js";
+import * as spotifyTracks from "./spotify/Tracks.js";
+import * as spotifyAlbums from "./spotify/Albums.js";
+import * as spotifyArtists from "./spotify/Artists.js";
+import * as spotifyPodcasts from "./spotify/Podcasts.js";
+
+import * as altPlaylist from "./alternative/Playlist.js";
+import * as altTracks from "./alternative/Tracks.js";
+import * as altAlbums from "./alternative/Albums.js";
+import * as altArtists from "./alternative/Artists.js";
+import * as altPodcasts from "./alternative/Podcasts.js";
+
+import dotenv from "dotenv";
+dotenv.config();
+
+const isAlt = process.env.MUSIC_API_PROVIDER === "alternative";
+if (isAlt) {
+  console.log("ℹ️ [Music Service] Loading Free Alternative Providers (TheAudioDB, MusicBrainz & iTunes)");
+} else {
+  console.log("ℹ️ [Music Service] Loading Spotify Web API Provider");
+}
+
+const searchPlaylists = isAlt ? altPlaylist.searchPlaylists : spotifyPlaylist.searchPlaylists;
+const getSinglePlaylistData = isAlt ? altPlaylist.getSinglePlaylistData : spotifyPlaylist.getSinglePlaylistData;
+const searchTracks = isAlt ? altTracks.searchTracks : spotifyTracks.searchTracks;
+const searchAlbums = isAlt ? altAlbums.searchAlbums : spotifyAlbums.searchAlbums;
+const searchArtists = isAlt ? altArtists.searchArtists : spotifyArtists.searchArtists;
+const searchPodcasts = isAlt ? altPodcasts.searchPodcasts : spotifyPodcasts.searchPodcasts;
+
 
 // Mood to keyword mapping
 const moodKeywords = {

@@ -1,218 +1,549 @@
-/* Scheduler CSS */
+/* Glassmorphic Aura Vibe Scheduler Styling */
 
-/* Navigation styling */
-.nav-pills .nav-link {
-  color: #0d6efd;
-  border: 1px solid #0d6efd;
-  margin-right: 8px;
-  border-radius: 6px;
-  transition: all 0.3s;
+/* Page Wrapper */
+.scheduler-page-wrapper {
+  background: radial-gradient(circle at 10% 20%, rgba(147, 51, 234, 0.04) 0%, rgba(59, 130, 246, 0.04) 90%);
+  min-height: 100vh;
+  padding: 30px 0;
+  transition: background 0.3s;
 }
 
-.nav-pills .nav-link:hover {
-  background-color: #e7f3ff;
-  color: #0d6efd;
-}
-
-.nav-pills .nav-link.active {
-  background-color: #0d6efd;
-  color: white;
-  border-color: #0d6efd;
-}
-
-/* Fix light checkbox visibility */
-.form-check-input {
-  width: 18px;
-  height: 18px;
-  border: 2px solid #0d6efd;  /* Bootstrap primary blue */
-  cursor: pointer;
-}
-
-.form-check-input:checked {
-  background-color: #0d6efd !important;
-  border-color: #0d6efd !important;
-}
-
-.form-check-label {
-  color: #212529; /* Make label darker and readable */
-  font-weight: 500;
-}
-
-/* FullCalendar Custom Styling */
-.fc {
-  background: rgba(45, 27, 78, 0.8);
-  border-radius: 8px;
-  padding: 20px;
-  box-shadow: 0 2px 8px rgba(147, 51, 234, 0.2);
-  color: #fff;
-}
-
-.light-theme .fc {
-  background: white;
-  color: #333;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-/* Past dates styling */
-.fc-day-past {
-  opacity: 0.5;
-  pointer-events: none;
-  background-color: #f5f5f5 !important;
-}
-
-.fc-day-past .fc-daygrid-day-number {
-  color: #999 !important;
-}
-
-/* Disable past date clicks */
-.fc-day-past.fc-day {
-  cursor: not-allowed !important;
-}
-
-/* Event styling */
-.fc-event {
-  cursor: pointer;
-  border-radius: 4px;
-  padding: 2px 4px;
-  font-size: 0.85rem;
-}
-
-.fc-event:hover {
-  opacity: 0.8;
-  transform: scale(1.02);
-  transition: all 0.2s;
-}
-
-/* Calendar header */
-.fc-toolbar-title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #333;
-}
-
-.fc-button {
-  background-color: #0d6efd;
-  border-color: #0d6efd;
-  color: white;
-  padding: 6px 12px;
-  border-radius: 4px;
-}
-
-.fc-button:hover {
-  background-color: #0b5ed7;
-  border-color: #0a58ca;
-}
-
-.fc-button-active {
-  background-color: #0a58ca;
-  border-color: #0a58ca;
-}
-
-/* Today's date highlight */
-.fc-day-today {
-  background-color: #e7f3ff !important;
-}
-
-.fc-day-today .fc-daygrid-day-number {
-  font-weight: bold;
-  color: #0d6efd;
-}
-
-/* Modal improvements */
-.modal-content {
-  border-radius: 12px;
-}
-
-.modal-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border-radius: 12px 12px 0 0;
-}
-
-.modal-header .btn-close {
-  filter: invert(1);
-}
-
-.modal-body {
+/* Glassmorphic Panel Base */
+.glass-panel {
+  background: rgba(20, 10, 35, 0.45);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 24px;
   padding: 24px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(147, 51, 234, 0.05);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Form styling */
-.form-label {
-  font-weight: 600;
-  color: #333;
+.light-theme .glass-panel {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 12px 40px rgba(147, 51, 234, 0.05), 0 0 20px rgba(0, 0, 0, 0.02);
+}
+
+/* Sidebar Styling */
+.vibe-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vibe-sidebar-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
   margin-bottom: 8px;
 }
 
-.form-control:focus,
-.form-select:focus {
-  border-color: #0d6efd;
-  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+.light-theme .vibe-sidebar-title {
+  color: #2c1b4d;
 }
 
-/* Category badges in calendar */
-.fc-event-title {
-  font-weight: 500;
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .fc {
-    padding: 10px;
-  }
-
-  .fc-toolbar {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .fc-toolbar-title {
-    font-size: 1.2rem;
-  }
-
-  .fc-button {
-    padding: 4px 8px;
-    font-size: 0.85rem;
-  }
-}
-
-/* Loading state */
-.alert {
-  border-radius: 8px;
-}
-
-/* Date input styling */
-input[type="date"]::-webkit-calendar-picker-indicator {
+.vibe-sidebar-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
   cursor: pointer;
 }
 
-input[type="date"]:invalid {
-  border-color: #dc3545;
+.light-theme .vibe-sidebar-card {
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.01) 0%, rgba(147, 51, 234, 0.04) 100%);
+  border: 1px solid rgba(0, 0, 0, 0.04);
 }
 
-/* Event category colors */
-.event-fitness {
-  background-color: #dc3545;
-  border-color: #dc3545;
+.vibe-sidebar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--category-color, #9333ea);
+  border-radius: 4px 0 0 4px;
 }
 
-.event-study {
-  background-color: #0d6efd;
-  border-color: #0d6efd;
+.vibe-sidebar-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(147, 51, 234, 0.3);
+  box-shadow: 0 10px 24px rgba(147, 51, 234, 0.15);
 }
 
-.event-meal {
-  background-color: #198754;
-  border-color: #198754;
+.light-theme .vibe-sidebar-card:hover {
+  border-color: rgba(147, 51, 234, 0.2);
+  box-shadow: 0 10px 24px rgba(147, 51, 234, 0.08);
 }
 
-.event-relax {
-  background-color: #0dcaf0;
-  border-color: #0dcaf0;
+.vibe-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
 }
 
-.event-travel {
-  background-color: #ffc107;
-  border-color: #ffc107;
-  color: #000;
+.vibe-card-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.light-theme .vibe-card-name {
+  color: #333;
+}
+
+.vibe-badge {
+  font-size: 0.72rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  color: #c084fc;
+}
+
+.light-theme .vibe-badge {
+  background: rgba(147, 51, 234, 0.08);
+  color: #7e22ce;
+}
+
+.vibe-desc {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 0;
+  line-height: 1.4;
+}
+
+.light-theme .vibe-desc {
+  color: #666;
+}
+
+/* Glass Buttons */
+.btn-glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-radius: 12px;
+  padding: 8px 18px;
+  font-weight: 600;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.light-theme .btn-glass {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #444;
+}
+
+.light-theme .btn-glass:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: #222;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+.btn-purple-glow {
+  background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+  border: none;
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.35);
+  border-radius: 12px;
+  padding: 8px 18px;
+  font-weight: 600;
+  color: #fff;
+  transition: all 0.25s;
+}
+
+.btn-purple-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+  opacity: 0.95;
+  color: #fff;
+}
+
+/* Nav Pills */
+.nav-pills {
+  background: rgba(255, 255, 255, 0.04);
+  padding: 6px;
+  border-radius: 14px;
+  display: inline-flex;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.light-theme .nav-pills {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.nav-pills .nav-link {
+  color: rgba(255, 255, 255, 0.6);
+  border: none !important;
+  margin-right: 0;
+  padding: 8px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.light-theme .nav-pills .nav-link {
+  color: #555;
+}
+
+.nav-pills .nav-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+
+.light-theme .nav-pills .nav-link:hover {
+  background: rgba(0, 0, 0, 0.03);
+  color: #222;
+}
+
+.nav-pills .nav-link.active {
+  background: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 12px rgba(147, 51, 234, 0.25);
+}
+
+/* FullCalendar Premium Redesign */
+.fc {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+  color: #fff !important;
+  font-family: inherit;
+}
+
+.light-theme .fc {
+  color: #2c1b4d !important;
+}
+
+/* Calendar Grid Lines */
+.fc td, .fc th {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.light-theme .fc td, .light-theme .fc th {
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Calendar Header */
+.fc-toolbar {
+  margin-bottom: 24px !important;
+  align-items: center !important;
+}
+
+.fc-toolbar-title {
+  font-size: 1.45rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #fff 30%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.light-theme .fc-toolbar-title {
+  background: linear-gradient(135deg, #2c1b4d 30%, #9333ea 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* FullCalendar Navigation Buttons */
+.fc-button {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  text-transform: capitalize !important;
+  transition: all 0.2s !important;
+  border-radius: 10px !important;
+  padding: 6px 14px !important;
+  box-shadow: none !important;
+}
+
+.light-theme .fc-button {
+  background: rgba(0, 0, 0, 0.02) !important;
+  border: 1px solid rgba(0, 0, 0, 0.07) !important;
+  color: #2c1b4d !important;
+}
+
+.fc-button:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.light-theme .fc-button:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+
+.fc-button-active, .fc-button-primary:not(:disabled):active {
+  background: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+
+.fc-today-button {
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px;
+  font-size: 0.8rem !important;
+}
+
+/* Day Cells */
+.fc-daygrid-day {
+  transition: background-color 0.2s ease;
+}
+
+.fc-daygrid-day:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+}
+
+.light-theme .fc-daygrid-day:hover {
+  background-color: rgba(147, 51, 234, 0.02);
+}
+
+.fc-col-header-cell {
+  background: rgba(255, 255, 255, 0.02) !important;
+  padding: 12px 0 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px;
+  font-size: 0.85rem !important;
+  color: #c084fc !important;
+}
+
+.light-theme .fc-col-header-cell {
+  background: rgba(147, 51, 234, 0.02) !important;
+  color: #7e22ce !important;
+}
+
+.fc-daygrid-day-number {
+  font-weight: 600;
+  padding: 8px 10px !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-size: 0.95rem;
+}
+
+.light-theme .fc-daygrid-day-number {
+  color: #444 !important;
+}
+
+/* Today Cell Highlight */
+.fc-day-today {
+  background: rgba(147, 51, 234, 0.09) !important;
+  position: relative;
+}
+
+.light-theme .fc-day-today {
+  background: rgba(147, 51, 234, 0.05) !important;
+}
+
+.fc-day-today::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #a855f7, #3b82f6);
+}
+
+.fc-day-today .fc-daygrid-day-number {
+  font-weight: 800 !important;
+  color: #c084fc !important;
+}
+
+.light-theme .fc-day-today .fc-daygrid-day-number {
+  color: #9333ea !important;
+}
+
+/* Past Dates Overlay */
+.fc-day-past {
+  background-color: rgba(0, 0, 0, 0.15) !important;
+  opacity: 0.45 !important;
+  backdrop-filter: blur(2px);
+}
+
+.light-theme .fc-day-past {
+  background-color: rgba(0, 0, 0, 0.02) !important;
+}
+
+.fc-day-past .fc-daygrid-day-number {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+.light-theme .fc-day-past .fc-daygrid-day-number {
+  color: #aaa !important;
+}
+
+/* Events Cards inside Calendar Grid */
+.fc-event-main {
+  padding: 4px 6px !important;
+}
+
+.fc-event {
+  border: none !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15) !important;
+  border-radius: 8px !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  color: white !important;
+  overflow: hidden;
+}
+
+.fc-event::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.fc-event:hover {
+  transform: translateY(-2px) scale(1.03) !important;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3) !important;
+  opacity: 0.95 !important;
+  z-index: 5 !important;
+}
+
+/* Category Specific Event Badges Gradients */
+.fc-event[style*="background-color: rgb(220, 53, 69)"],
+.fc-event[style*="background-color: #dc3545"] {
+  background: linear-gradient(135deg, #f43f5e, #be123c) !important;
+}
+
+.fc-event[style*="background-color: rgb(13, 110, 253)"],
+.fc-event[style*="background-color: #0d6efd"] {
+  background: linear-gradient(135deg, #6366f1, #3730a3) !important;
+}
+
+.fc-event[style*="background-color: rgb(25, 135, 84)"],
+.fc-event[style*="background-color: #198754"] {
+  background: linear-gradient(135deg, #10b981, #065f46) !important;
+}
+
+.fc-event[style*="background-color: rgb(13, 202, 240)"],
+.fc-event[style*="background-color: #0dcaf0"] {
+  background: linear-gradient(135deg, #06b6d4, #0369a1) !important;
+}
+
+.fc-event[style*="background-color: rgb(255, 193, 7)"],
+.fc-event[style*="background-color: #ffc107"] {
+  background: linear-gradient(135deg, #fbbf24, #b45309) !important;
+}
+
+/* Modals Refinement */
+.modal-content {
+  background: rgba(25, 15, 45, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 24px !important;
+  color: #fff !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6) !important;
+}
+
+.light-theme .modal-content {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  color: #2c1b4d !important;
+  box-shadow: 0 20px 50px rgba(147, 51, 234, 0.1) !important;
+}
+
+.modal-header {
+  background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #ec4899 100%) !important;
+  border-bottom: none !important;
+  padding: 20px 28px !important;
+  border-radius: 24px 24px 0 0 !important;
+}
+
+.modal-header .modal-title {
+  font-weight: 800 !important;
+  font-size: 1.3rem !important;
+  letter-spacing: -0.5px;
+}
+
+.modal-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 16px 28px !important;
+}
+
+.light-theme .modal-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Form Styling */
+.form-label {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 700 !important;
+  font-size: 0.9rem;
+}
+
+.light-theme .form-label {
+  color: #2c1b4d !important;
+}
+
+.form-control, .form-select {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #fff !important;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+  font-size: 0.92rem !important;
+  transition: all 0.2s !important;
+}
+
+.light-theme .form-control, .light-theme .form-select {
+  background: rgba(0, 0, 0, 0.02) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  color: #2c1b4d !important;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #c084fc !important;
+  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.2) !important;
+  outline: none !important;
+}
+
+.form-check-input {
+  border: 2px solid #a855f7 !important;
+  background-color: transparent !important;
+}
+
+.form-check-input:checked {
+  background-color: #a855f7 !important;
+  border-color: #a855f7 !important;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(147, 51, 234, 0.25);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(147, 51, 234, 0.45);
 }

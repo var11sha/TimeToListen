@@ -6,6 +6,8 @@ import connectDB from "./config/db.js";
 import spotifyRoute from "./routes/SpotifyRoutes.js";
 import eventRoutes from "./routes/eventRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
+import aiRoutes from "./routes/aiRoutes.js";
+import analyticsRoutes from "./routes/analyticsRoutes.js";
 
 
 // Initialize express
@@ -21,12 +23,14 @@ connectDB();
 app.use("/api/auth", authRoutes);
 app.use("/api/event", eventRoutes);
 app.use("/api/spotify", spotifyRoute);
-console.log("✅ [App] Spotify routes loaded");
+app.use("/api/ai", aiRoutes);
+app.use("/api/analytics", analyticsRoutes);
+console.log("✅ [App] Spotify, AI, and Analytics routes loaded");
 
 
 // Default route
 app.get("/", (req, res) => {
-  res.send("🎨 Artist Corner backend is running smoothly!");
+  res.send("🎵 Time To Listen backend is running smoothly!");
 });
 
 export default app;

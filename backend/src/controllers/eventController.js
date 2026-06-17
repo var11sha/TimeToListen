@@ -1,5 +1,55 @@
 import Event from '../models/eventModel.js';
 
+// Auto-delete expired events helper
+export const deleteExpiredEvents = async () => {
+  try {
+    const now = new Date();
+    const events = await Event.find({});
+    let deletedCount = 0;
+
+    for (const event of events) {
+      // Check if this is a recurring event. If so, skip auto-deletion to avoid losing the series.
+      if (event.repeat && event.repeat !== "None") {
+        continue;
+      }
+
+      // Extract the YYYY-MM-DD date string from the stored event.date
+      const datePart = event.date.toISOString().split('T')[0];
+      const [year, month, day] = datePart.split("-").map(Number);
+      
+      // Create a local Date object for the event's date
+      let endDateTime = new Date(year, month - 1, day);
+      
+      if (event.fullDay || (!event.startTime && !event.endTime)) {
+        // Full day event: ends at 23:59:59.999 of that date
+        endDateTime.setHours(23, 59, 59, 999);
+      } else {
+        // Hourly event: extract time
+        const timeStr = event.endTime || event.startTime;
+        const [hours, minutes] = timeStr.split(":").map(Number);
+        
+        // If only startTime is specified, assume a default 1-hour duration buffer
+        const durationHours = event.endTime ? 0 : 1;
+        endDateTime.setHours(hours + durationHours, minutes, 0, 0);
+      }
+
+      // Check if current time is past the event end time
+      if (now > endDateTime) {
+        await Event.findByIdAndDelete(event._id);
+        deletedCount++;
+        console.log(`🧹 [Auto-Delete] Deleted expired event: "${event.title}" (ended at ${endDateTime.toLocaleString()})`);
+      }
+    }
+
+    if (deletedCount > 0) {
+      console.log(`🧹 [Auto-Delete] Completed. Cleaned up ${deletedCount} expired events.`);
+    }
+  } catch (error) {
+    console.error("❌ [Auto-Delete Error] Failed to clean up expired events:", error.message);
+  }
+};
+
+
 // Create event
 export const createEvent = async (req, res) => {
   try {
@@ -37,6 +87,9 @@ export const createEvent = async (req, res) => {
 // Get all events for a user
 export const getEventsByUser = async (req, res) => {
   try {
+    // Perform JIT cleanup of expired events
+    await deleteExpiredEvents();
+
     // If eventId is provided, return single event
     if (req.params.eventId) {
       const event = await Event.findById(req.params.eventId);

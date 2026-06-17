@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { signupUser } from "../api/authApi";
 import ThemeToggle from "../components/ThemeToggle";
+import AIAgent from "../components/AIAgent";
 import "../css/signup.css";
 
 const Signup = () => {
@@ -43,10 +44,29 @@ const Signup = () => {
   };
 
   return (
-    <div className="sign-up-page">
+    <>
+      <div className="sign-up-page">
       <div style={{ position: 'absolute', top: '20px', right: '20px', zIndex: 10 }}>
         <ThemeToggle />
       </div>
+      
+      {/* Floating Music Notes Texture Background */}
+      <div className="music-note note-1">🎵</div>
+      <div className="music-note note-2">🎶</div>
+      <div className="music-note note-3">🎼</div>
+      <div className="music-note note-4">🎧</div>
+      <div className="music-note note-5">🎸</div>
+      <div className="music-note note-6">🎹</div>
+      <div className="music-note note-7">🎤</div>
+      <div className="music-note note-8">🎵</div>
+      <div className="music-note note-9">🎶</div>
+      <div className="music-note note-10">🎼</div>
+      <div className="music-note note-11">🎧</div>
+      <div className="music-note note-12">🎸</div>
+      <div className="music-note note-13">🎹</div>
+      <div className="music-note note-14">🎤</div>
+      <div className="music-note note-15">🎵</div>
+
       <div className="form-container">
       <h2>Signup</h2>
       <form id="signupForm" method="post" onSubmit={handleSubmit}>
@@ -114,8 +134,9 @@ const Signup = () => {
         </div>
       </div>
     </div>
-
-  );
+    <AIAgent />
+  </>
+);
 };
 
 export default Signup;

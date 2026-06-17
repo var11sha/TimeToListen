@@ -153,3 +153,146 @@
 .dark-theme .form-footer a {
   color: #a855f7;
 }
+
+/* Floating Music Notes Texture Background */
+.music-note {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.8);
+  /* Modern floating texture with 80% transparency/opacity for clear visibility */
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  animation: floatAnimation 12s infinite ease-in-out;
+}
+
+.dark-theme .music-note {
+  color: rgba(224, 208, 255, 0.8);
+  /* Updated to 80% transparency/opacity in dark theme */
+}
+
+/* Staggered starts and positions for 15 notes */
+.note-1 {
+  top: 8%;
+  left: 8%;
+  animation-delay: 0s;
+  font-size: 2.2rem;
+}
+
+.note-2 {
+  top: 20%;
+  right: 12%;
+  animation-delay: 2s;
+  font-size: 2.8rem;
+}
+
+.note-3 {
+  bottom: 12%;
+  left: 10%;
+  animation-delay: 4s;
+  font-size: 1.8rem;
+}
+
+.note-4 {
+  bottom: 20%;
+  right: 8%;
+  animation-delay: 1s;
+  font-size: 3rem;
+}
+
+.note-5 {
+  top: 42%;
+  left: 5%;
+  animation-delay: 3s;
+  font-size: 2rem;
+}
+
+.note-6 {
+  top: 58%;
+  right: 6%;
+  animation-delay: 5s;
+  font-size: 2.5rem;
+}
+
+.note-7 {
+  bottom: 8%;
+  right: 35%;
+  animation-delay: 2.5s;
+  font-size: 1.8rem;
+}
+
+.note-8 {
+  top: 5%;
+  right: 35%;
+  animation-delay: 1.5s;
+  font-size: 2.2rem;
+}
+
+.note-9 {
+  top: 76%;
+  left: 22%;
+  animation-delay: 3.5s;
+  font-size: 1.6rem;
+}
+
+.note-10 {
+  top: 30%;
+  left: 25%;
+  animation-delay: 6s;
+  font-size: 2.4rem;
+}
+
+.note-11 {
+  bottom: 35%;
+  left: 25%;
+  animation-delay: 7s;
+  font-size: 2rem;
+}
+
+.note-12 {
+  top: 48%;
+  right: 28%;
+  animation-delay: 4.5s;
+  font-size: 2.6rem;
+}
+
+.note-13 {
+  bottom: 45%;
+  right: 20%;
+  animation-delay: 1.5s;
+  font-size: 1.8rem;
+}
+
+.note-14 {
+  top: 80%;
+  right: 48%;
+  animation-delay: 5.5s;
+  font-size: 2rem;
+}
+
+.note-15 {
+  bottom: 5%;
+  left: 45%;
+  animation-delay: 3s;
+  font-size: 2.3rem;
+}
+
+@keyframes floatAnimation {
+  0% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+    opacity: 0.8;
+    /* Base opacity of 80% */
+  }
+
+  50% {
+    transform: translateY(-20px) rotate(10deg) scale(1.06);
+    opacity: 0.95;
+    /* Subtle pulse when floating */
+  }
+
+  100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+    opacity: 0.8;
+    /* Return to base opacity of 80% */
+  }
+}
+

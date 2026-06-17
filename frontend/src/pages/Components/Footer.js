@@ -24,7 +24,7 @@ function Footer(){
            </div>
            <div className="support">
              <h3>ABOUT US</h3>
-              <a style="color: black;text-decoration: none;" href="about.html"><p>Artist Corner</p></a>
+              <a style={{color: "black", textDecoration: "none"}} href="about.html"><p>Time To Listen</p></a>
               <p>Product Quality</p>
            </div>
            <div className="support">
@@ -34,7 +34,7 @@ function Footer(){
          </div>
 
           <div className="copyright">
-            <p>copyright@2024-2026 Artist Corner</p>
+            <p>copyright@2024-2026 Time To Listen</p>
           </div>
        </div>
      </div>

@@ -3,10 +3,11 @@ import FullCalendar from "@fullcalendar/react";
 import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
-import { Modal, Button, Form, Badge, Alert, Nav } from "react-bootstrap";
+import { Modal, Button, Form, Badge, Alert, Nav, Row, Col } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import ThemeToggle from "../components/ThemeToggle";
 import { useTheme } from "../context/ThemeContext";
+import AIAgent from "../components/AIAgent";
 import "../css/scheduler.css";
 import Swal from "sweetalert2";
 import { createEvent, getUserEvents, updateEvent, deleteEvent } from "../api/eventApi";
@@ -14,6 +15,18 @@ import { createEvent, getUserEvents, updateEvent, deleteEvent } from "../api/eve
 const Scheduler = () => {
   const navigate = useNavigate();
   const { theme } = useTheme();
+
+  const categoryMusicMap = {
+    "Fitness": { mood: "workout", icon: "⚡", label: "Energetic Vibe", desc: "High-octane soundscapes to power through your workouts." },
+    "Study": { mood: "study", icon: "📚", label: "Focused Vibe", desc: "Soothing classical and ambient beats to optimize concentration." },
+    "Meal": { mood: "relax", icon: "🍲", label: "Chill Vibe", desc: "Acoustic and lo-fi textures for relaxed dining and recovery." },
+    "Relax": { mood: "relax", icon: "🍃", label: "Relaxed Vibe", desc: "Atmospheric, deep-chill playlists to quiet your mind." },
+    "Travel": { mood: "morning", icon: "🌅", label: "Fresh Start Vibe", desc: "Uplifting pop and indie melodies for active commuting." }
+  };
+
+  const getCategoryDetails = (catName) => {
+    return categoryMusicMap[catName] || { mood: "relax", icon: "✨", label: "Custom Vibe", desc: "Tailored sound waves to match your daily schedule." };
+  };
   const [showModal, setShowModal] = useState(false);
   const [selectedDate, setSelectedDate] = useState("");
   const [eventTitle, setEventTitle] = useState("");
@@ -58,6 +71,7 @@ const Scheduler = () => {
     if (user && (user._id || user.id)) {
       fetchEvents();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   // Function to generate recurring events
@@ -94,7 +108,7 @@ const Scheduler = () => {
     } else if (event.repeat === "Daily") {
       // Daily - add event for each day from start date to end date
       let currentDate = new Date(startDate);
-      while (currentDate <= endDate && currentDate >= today) {
+      while (currentDate <= endDate) {
         if (currentDate >= today) {
           events.push({
             id: `${event._id}-${currentDate.toISOString().split('T')[0]}`,
@@ -183,7 +197,7 @@ const Scheduler = () => {
     } else if (event.repeat === "Monthly") {
       // Monthly - add event on the same date each month
       let currentDate = new Date(startDate);
-      while (currentDate <= endDate && currentDate >= today) {
+      while (currentDate <= endDate) {
         if (currentDate >= today) {
           events.push({
             id: `${event._id}-${currentDate.toISOString().split('T')[0]}`,
@@ -261,6 +275,8 @@ const Scheduler = () => {
     
     return defaultColors[category] || "#9333ea"; // Default purple
   };
+
+
 
   // Add custom category
   const handleAddCustomCategory = () => {
@@ -525,123 +541,219 @@ const Scheduler = () => {
   };
 
   return (
-    <div className="container mt-4">
-      {/* Navigation Bar */}
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <div>
-          <h2>📆 My Scheduler</h2>
-          <p className="text-muted">Click on a date to add an event. Click on an event to edit or delete it.</p>
-        </div>
-        <div className="d-flex gap-2">
-          <Button 
-            variant="outline-primary" 
-            onClick={() => navigate("/")}
-          >
-            🏠 Home
-          </Button>
-          <Button 
-            variant="outline-success" 
-            onClick={() => navigate("/playlist")}
-          >
-            🎵 Playlists
-          </Button>
-          <ThemeToggle />
-          <Button 
-            variant="primary" 
-            onClick={() => {
-              setSelectedDate(getTodayDate());
-              setEditingEvent(null);
-              resetForm();
-              setShowModal(true);
-            }}
-          >
-            ➕ Add New Event
-          </Button>
+    <>
+      <div className="scheduler-page-wrapper" data-theme={theme}>
+        <div className="container">
+          {/* Navigation Bar */}
+          <div className="d-flex justify-content-between align-items-center mb-4 glass-panel py-3 px-4">
+            <div>
+              <h2 className="mb-1 text-white fw-extrabold" style={{ letterSpacing: "-0.5px" }}>📆 My Scheduler</h2>
+              <p className="text-white-50 mb-0 small">Map your daily routines to custom AI music vibes dynamically.</p>
+            </div>
+            <div className="d-flex gap-2">
+              <Button 
+                className="btn-glass" 
+                onClick={() => navigate("/")}
+              >
+                🏠 Home
+              </Button>
+              <Button 
+                className="btn-glass" 
+                onClick={() => navigate("/playlist")}
+              >
+                🎵 Discovery
+              </Button>
+              <Button 
+                className="btn-glass" 
+                onClick={() => navigate("/analytics")}
+              >
+                📊 Analytics
+              </Button>
+              <ThemeToggle />
+              <Button 
+                className="btn-purple-glow" 
+                onClick={() => {
+                  setSelectedDate(getTodayDate());
+                  setEditingEvent(null);
+                  resetForm();
+                  setShowModal(true);
+                }}
+              >
+                ➕ Add Event
+              </Button>
+            </div>
+          </div>
+
+          <Row>
+            {/* Sidebar Column */}
+            <Col lg={3} className="mb-4">
+              <div className="glass-panel vibe-sidebar h-100">
+                <div className="d-flex justify-content-between align-items-center mb-3">
+                  <h5 className="vibe-sidebar-title mb-0">✨ Aura Vibe Linker</h5>
+                </div>
+                <p className="text-white-50 small mb-4">
+                  Each scheduler category automatically syncs with an AI music mood to keep you in your zone. Click any vibe to explore playlists.
+                </p>
+
+                {/* Default Categories */}
+                {Object.keys(categoryMusicMap).map((catName) => {
+                  const details = categoryMusicMap[catName];
+                  const color = getCategoryColor(catName);
+                  return (
+                    <div 
+                      key={catName} 
+                      className="vibe-sidebar-card"
+                      style={{ "--category-color": color }}
+                      onClick={() => navigate("/playlist")}
+                      title={`Click to explore ${details.mood} playlists`}
+                    >
+                      <div className="vibe-card-header">
+                        <span className="vibe-card-name">{details.icon} {catName}</span>
+                        <span className="vibe-badge">{details.label}</span>
+                      </div>
+                      <p className="vibe-desc">{details.desc}</p>
+                    </div>
+                  );
+                })}
+
+                {/* Custom Categories */}
+                {customCategories.length > 0 && (
+                  <>
+                    <hr style={{ borderColor: "rgba(255,255,255,0.1)" }} />
+                    <h6 className="vibe-sidebar-title small text-uppercase" style={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.4)" }}>Your Custom Categories</h6>
+                    {customCategories.map((cat, idx) => {
+                      const details = getCategoryDetails(cat.name);
+                      return (
+                        <div 
+                          key={idx} 
+                          className="vibe-sidebar-card"
+                          style={{ "--category-color": cat.color }}
+                          onClick={() => navigate("/playlist")}
+                          title="Click to explore playlists"
+                        >
+                          <div className="vibe-card-header">
+                            <span className="vibe-card-name">{details.icon} {cat.name}</span>
+                            <div className="d-flex align-items-center gap-2">
+                              <span className="vibe-badge">{details.label}</span>
+                              <button 
+                                className="btn-delete-cat"
+                                onClick={(e) => { 
+                                  e.stopPropagation(); 
+                                  handleDeleteCustomCategory(cat.name); 
+                                }}
+                                title="Delete this custom category"
+                                style={{
+                                  background: "transparent",
+                                  border: "none",
+                                  color: "rgba(128, 128, 128, 0.6)",
+                                  fontSize: "1.1rem",
+                                  padding: "0 4px",
+                                  cursor: "pointer",
+                                  lineHeight: "1",
+                                  transition: "all 0.2s"
+                                }}
+                                onMouseEnter={(e) => e.target.style.color = "#f43f5e"}
+                                onMouseLeave={(e) => e.target.style.color = "rgba(128, 128, 128, 0.6)"}
+                              >
+                                ×
+                              </button>
+                            </div>
+                          </div>
+                          <p className="vibe-desc">{details.desc}</p>
+                        </div>
+                      );
+                    })}
+                  </>
+                )}
+              </div>
+            </Col>
+
+            {/* Calendar Column */}
+            <Col lg={9} className="mb-4">
+              <div className="glass-panel h-100">
+                {/* View Selector */}
+                <div className="d-flex justify-content-between align-items-center mb-4">
+                  <div className="mb-0">
+                    <Nav variant="pills" activeKey={calendarView} onSelect={handleViewChange}>
+                      <Nav.Item>
+                        <Nav.Link eventKey="dayGridDay">Day View</Nav.Link>
+                      </Nav.Item>
+                      <Nav.Item>
+                        <Nav.Link eventKey="timeGridWeek">Week View</Nav.Link>
+                      </Nav.Item>
+                      <Nav.Item>
+                        <Nav.Link eventKey="dayGridMonth">Month View</Nav.Link>
+                      </Nav.Item>
+                    </Nav>
+                  </div>
+                </div>
+
+                {loading && (
+                  <Alert variant="info" className="mb-3 border-0 py-2" style={{ background: "rgba(147, 51, 234, 0.15)", color: "#c084fc" }}>
+                    🔄 Tuning your schedule vibes...
+                  </Alert>
+                )}
+
+                <FullCalendar
+                  ref={calendarRef}
+                  plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
+                  initialView={calendarView}
+                  viewDidMount={(view) => {
+                    setCalendarView(view.view.type);
+                  }}
+                  headerToolbar={{
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: ''
+                  }}
+                  views={{
+                    dayGridDay: {
+                      type: 'dayGrid',
+                      duration: { days: 1 },
+                      titleFormat: { year: 'numeric', month: 'long', day: 'numeric' }
+                    },
+                    timeGridWeek: {
+                      type: 'timeGrid',
+                      duration: { weeks: 1 }
+                    },
+                    dayGridMonth: {
+                      type: 'dayGrid',
+                      duration: { months: 1 }
+                    }
+                  }}
+                  dateClick={handleDateClick}
+                  eventClick={handleEventClick}
+                  events={events}
+                  height="auto"
+                  validRange={{
+                    start: getTodayDate() // Disable past dates
+                  }}
+                  dayCellClassNames={(arg) => {
+                    const cellDate = new Date(arg.date);
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+                    cellDate.setHours(0, 0, 0, 0);
+                    
+                    if (cellDate < today) {
+                      return 'fc-day-past';
+                    }
+                    return '';
+                  }}
+                  slotMinTime="00:00:00"
+                  slotMaxTime="24:00:00"
+                  allDaySlot={true}
+                  eventDisplay="block"
+                  eventTimeFormat={{
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    meridiem: 'short'
+                  }}
+                />
+              </div>
+            </Col>
+          </Row>
         </div>
       </div>
-
-      {/* View Selector */}
-      <div className="mb-3">
-        <Nav variant="pills" activeKey={calendarView} onSelect={handleViewChange}>
-          <Nav.Item>
-            <Nav.Link eventKey="dayGridDay">
-              📅 Day View
-            </Nav.Link>
-          </Nav.Item>
-          <Nav.Item>
-            <Nav.Link eventKey="timeGridWeek">
-              📆 Week View
-            </Nav.Link>
-          </Nav.Item>
-          <Nav.Item>
-            <Nav.Link eventKey="dayGridMonth">
-              🗓️ Month View
-            </Nav.Link>
-          </Nav.Item>
-        </Nav>
-      </div>
-
-      {loading && (
-        <Alert variant="info" className="mb-3">
-          Loading events...
-        </Alert>
-      )}
-
-      <FullCalendar
-        ref={calendarRef}
-        plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
-        initialView={calendarView}
-        viewDidMount={(view) => {
-          setCalendarView(view.view.type);
-        }}
-        headerToolbar={{
-          left: 'prev,next today',
-          center: 'title',
-          right: ''
-        }}
-        views={{
-          dayGridDay: {
-            type: 'dayGrid',
-            duration: { days: 1 },
-            titleFormat: { year: 'numeric', month: 'long', day: 'numeric' }
-          },
-          timeGridWeek: {
-            type: 'timeGrid',
-            duration: { weeks: 1 }
-          },
-          dayGridMonth: {
-            type: 'dayGrid',
-            duration: { months: 1 }
-          }
-        }}
-        dateClick={handleDateClick}
-        eventClick={handleEventClick}
-        events={events}
-        height="auto"
-        validRange={{
-          start: getTodayDate() // Disable past dates
-        }}
-        dayCellClassNames={(arg) => {
-          const cellDate = new Date(arg.date);
-          const today = new Date();
-          today.setHours(0, 0, 0, 0);
-          cellDate.setHours(0, 0, 0, 0);
-          
-          if (cellDate < today) {
-            return 'fc-day-past';
-          }
-          return '';
-        }}
-        slotMinTime="00:00:00"
-        slotMaxTime="24:00:00"
-        allDaySlot={true}
-        eventDisplay="block"
-        eventTimeFormat={{
-          hour: '2-digit',
-          minute: '2-digit',
-          meridiem: 'short'
-        }}
-      />
 
       {/* Modal for Adding/Editing Event */}
       <Modal show={showModal} onHide={() => { setShowModal(false); resetForm(); }} centered size="lg">
@@ -826,7 +938,7 @@ const Scheduler = () => {
             </Form.Group>
 
             {editingEvent && (
-              <Alert variant="info" className="mt-3">
+              <Alert variant="info" className="mt-3" style={{ background: "rgba(147, 51, 234, 0.1)", color: "#c084fc", border: "none" }}>
                 <strong>Event ID:</strong> {editingEvent._id}
                 <br />
                 <strong>Created:</strong> {new Date(editingEvent.createdAt).toLocaleString()}
@@ -879,24 +991,20 @@ const Scheduler = () => {
                 required
               />
             </Form.Group>
+
             <Form.Group className="mb-3">
-              <Form.Label><b>Color</b></Form.Label>
-              <div className="d-flex gap-2 align-items-center">
+              <Form.Label><b>Category Color</b></Form.Label>
+              <div className="d-flex align-items-center gap-3">
                 <Form.Control
                   type="color"
                   value={newCategoryColor}
                   onChange={(e) => setNewCategoryColor(e.target.value)}
-                  style={{ width: '80px', height: '40px' }}
+                  style={{ width: "60px", height: "40px", padding: "4px", cursor: "pointer", border: "none", borderRadius: "8px" }}
                 />
-                <Form.Control
-                  type="text"
-                  value={newCategoryColor}
-                  onChange={(e) => setNewCategoryColor(e.target.value)}
-                  placeholder="#9333ea"
-                  style={{ flex: 1 }}
-                />
+                <span className="text-muted small">Choose a custom aura color for this category's calendar highlights.</span>
               </div>
             </Form.Group>
+
             {customCategories.length > 0 && (
               <div className="mt-4">
                 <Form.Label><b>Your Custom Categories</b></Form.Label>
@@ -931,7 +1039,8 @@ const Scheduler = () => {
           </Button>
         </Modal.Footer>
       </Modal>
-    </div>
+      <AIAgent />
+    </>
   );
 };
 

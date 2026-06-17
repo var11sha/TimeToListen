@@ -1,14 +1,13 @@
 import express from "express";
 const router = express.Router();
-// const User = require("../models/userModel.js");
-import { signup, login } from "../controllers/authController.js";
+import { signup, login, getProfile, updateProfile } from "../controllers/authController.js";
+import { protect } from "../middleware/authMiddleware.js";
 
 router.post("/signup", signup);
-
-// module.exports = router;
-
-
-// ✅ LOGIN ROUTE
 router.post("/login", login);
+
+// Profile management routes
+router.get("/profile", protect, getProfile);
+router.put("/profile", protect, updateProfile);
 
 export default router;

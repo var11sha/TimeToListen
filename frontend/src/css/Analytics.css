@@ -1,0 +1,325 @@
+/* frontend/src/css/Analytics.css */
+
+.analytics-container {
+  min-height: 100vh;
+  padding: 2rem 1rem 6rem;
+  background: radial-gradient(circle at 10% 20%, rgba(20, 15, 38, 1) 0%, rgba(13, 10, 24, 1) 90%);
+  color: #f3f4f6;
+  font-family: 'Outfit', 'Inter', sans-serif;
+}
+
+/* Light/Dark mode responsiveness */
+[data-theme='light'] .analytics-container {
+  background: radial-gradient(circle at 10% 20%, #f3f4f6 0%, #e5e7eb 90%);
+  color: #1f2937;
+}
+
+/* Glassmorphism Cards */
+.analytics-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 1.5rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+[data-theme='light'] .analytics-card {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  color: #1f2937;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+}
+
+.analytics-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(147, 51, 234, 0.3);
+  box-shadow: 0 12px 40px 0 rgba(147, 51, 234, 0.15);
+}
+
+/* Premium Header Banner */
+.analytics-hero-banner {
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.15) 0%, rgba(59, 130, 246, 0.15) 100%);
+  border: 1px solid rgba(147, 51, 234, 0.2);
+  border-radius: 24px;
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 15px 35px 0 rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='light'] .analytics-hero-banner {
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.08) 0%, rgba(59, 130, 246, 0.08) 100%);
+  border: 1px solid rgba(147, 51, 234, 0.1);
+  box-shadow: 0 15px 35px 0 rgba(31, 38, 135, 0.05);
+}
+
+.analytics-hero-banner::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(147, 51, 234, 0.3) 0%, transparent 70%);
+  filter: blur(40px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-vibe-tag {
+  background: linear-gradient(90deg, #9333ea, #3b82f6);
+  color: #fff;
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  margin-bottom: 1rem;
+  box-shadow: 0 0 15px rgba(147, 51, 234, 0.4);
+}
+
+/* Metric Display Values */
+.metric-value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(to right, #ffffff, #d1d5db);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.25rem;
+}
+
+[data-theme='light'] .metric-value {
+  background: linear-gradient(to right, #111827, #374151);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.metric-subtitle {
+  font-size: 0.85rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.highlight-text-purple {
+  background: linear-gradient(45deg, #a855f7, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.highlight-text-blue {
+  background: linear-gradient(45deg, #3b82f6, #60a5fa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.highlight-text-green {
+  background: linear-gradient(45deg, #10b981, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.highlight-text-pink {
+  background: linear-gradient(45deg, #ec4899, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom interactive charts styling */
+.chart-container-svg {
+  width: 100%;
+  height: 240px;
+  position: relative;
+}
+
+.svg-chart {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Interactive hover dots */
+.chart-dot {
+  fill: #9333ea;
+  stroke: #ffffff;
+  stroke-width: 2.5px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.chart-dot:hover {
+  r: 7px;
+  fill: #3b82f6;
+  filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.8));
+}
+
+/* SVG Line Animations */
+.svg-path-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 2s forwards cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.svg-path-area {
+  opacity: 0;
+  animation: fadeInArea 1s 1s forwards ease-in-out;
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fadeInArea {
+  to {
+    opacity: 0.15;
+  }
+}
+
+/* Favorite Genres Donut Hover state */
+.donut-slice {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.donut-slice:hover {
+  stroke-width: 32;
+  filter: drop-shadow(0 0 6px rgba(147, 51, 234, 0.4));
+}
+
+/* Artist ranks styling */
+.artist-rank-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: #d1d5db;
+}
+
+.artist-rank-1 {
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  color: #000;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+}
+
+.artist-rank-2 {
+  background: linear-gradient(135deg, #e5e7eb 0%, #9ca3af 100%);
+  color: #000;
+}
+
+.artist-rank-3 {
+  background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%);
+  color: #fff;
+}
+
+.artist-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: all 0.2s ease;
+  margin-bottom: 0.5rem;
+}
+
+.artist-item-row:hover {
+  background: rgba(147, 51, 234, 0.08);
+  border-color: rgba(147, 51, 234, 0.2);
+}
+
+/* Mood Progress Bars */
+.mood-progress-container {
+  margin-bottom: 1rem;
+}
+
+.mood-progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+}
+
+.mood-progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+[data-theme='light'] .mood-progress-bar-bg {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.mood-progress-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Legend items */
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+
+.trend-legend {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  font-size: 0.85rem;
+  margin-top: 1rem;
+  color: #9ca3af;
+}
+
+/* Float visual buttons */
+.btn-nav-glass {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f3f4f6;
+  border-radius: 12px;
+  padding: 0.5rem 1rem;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+}
+
+.btn-nav-glass:hover {
+  background: rgba(147, 51, 234, 0.2);
+  border-color: rgba(147, 51, 234, 0.4);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+[data-theme='light'] .btn-nav-glass {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #1f2937;
+}
+
+[data-theme='light'] .btn-nav-glass:hover {
+  background: rgba(147, 51, 234, 0.1);
+  color: #9333ea;
+}

@@ -21,5 +21,4 @@ export async function searchTracks(query) {
     album: track.album.name,
     image: track.album.images[0]?.url,
   }));
-}
-console.log(`[Spotify Tracks] Searching tracks with query`);
+}
